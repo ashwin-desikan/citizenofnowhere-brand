@@ -8,12 +8,16 @@ export type Segment = {
   title: string;
   headline: string;
   lead: string;
-  symptoms: string[];
-  seasonOne: { t: string; d: string }[];
-  firstMove: string;
+  // Decisions this buyer faces, each routed to the offer that answers it.
+  // A segment with `decisions` and no `symptoms` is a short page: headline,
+  // decisions, one proof link, contact.
+  decisions?: { q: string; offer: string; a: string }[];
+  symptoms?: string[];
+  seasonOne?: { t: string; d: string }[];
+  firstMove?: string;
   offers: string[]; // tier slugs from data/practice
   proof: { label: string; href: string; external?: boolean }[];
-  objection: { q: string; a: string };
+  objection?: { q: string; a: string };
   description: string;
 };
 
@@ -109,6 +113,10 @@ export const segments: Segment[] = [
     headline: "The fan data is part of the price. Find out what it is before you pay for it.",
     lead:
       "New owners inherit a record count and a vendor stack and are told both are assets. Vendors arriving in sport need one reference a boardroom recognises and a route to the club's own partners. Both need an independent view from someone who has bought and built on both sides of the trade and sells neither.",
+    decisions: [
+      { q: "What is the fan data asset inside the price?", offer: "diligence", a: "I review the data room and write an investment committee memo: what the asset is and is not, revenue per known fan, stack cost and exit terms." },
+      { q: "Which market should the new owner or the portfolio company enter?", offer: "market-entry", a: "I compare the shortlisted markets and write the decision memo, with the strongest case against my own recommendation stated in it." },
+    ],
     symptoms: [
       "A data room with a fan count and no way to know how many people it represents.",
       "A stack whose exit terms nobody read until the sale.",
@@ -121,7 +129,7 @@ export const segments: Segment[] = [
       { t: "Measure", d: "For both: a result the club will repeat in its own words, because the proof report is theirs to show their sponsors." },
     ],
     firstMove: "For a deal, two weeks of diligence before the price is set. For a vendor, choose the property first and the use case second; most do it the other way round.",
-    offers: ["diligence", "sprint", "stack"],
+    offers: ["diligence", "market-entry", "sprint", "stack"],
     proof: [
       { label: "The new owner playbook", href: "/clubs#owner" },
       { label: "Sport as the door to enterprise", href: "/approach#vendors" },
@@ -129,5 +137,40 @@ export const segments: Segment[] = [
     ],
     objection: { q: "Why not have the vendor assess the stack?", a: "Because the firm that assesses your stack should not be the firm selling you one. I take no referral fees and no co-selling; where I advise a vendor on its product, it is disclosed in writing on both sides." },
     description: "Independent technical diligence on fan data assets for investors and new owners, and the sport-to-enterprise route for AI and data vendors, from someone who sells no platform.",
+  },
+  {
+    id: "rights-holders",
+    nav: "Rights holders",
+    title: "For rights holders",
+    headline: "Three decisions on the fan data estate, and the offer that answers each.",
+    lead:
+      "The commercial director and the head of data of a league, club or federation face the same three decisions in the same year.",
+    decisions: [
+      { q: "Is the fan data estate worth the budget it is asking for?", offer: "diagnostic", a: "The commercial director and the head of data decide the budget from a scored roadmap, a retire list and a business case." },
+      { q: "Will the sponsor renew on a measure both sides accept?", offer: "partner-measurement", a: "I design the measurement with the sponsor before the pilot runs, and the commercial director sends the agreed report in place of a reach figure." },
+      { q: "Which contract renews, and on what terms?", offer: "stack", a: "I write the requirements and run the shortlist. The head of data signs terms that include the exit clauses on your data." },
+    ],
+    offers: ["diagnostic", "partner-measurement", "stack"],
+    proof: [
+      { label: "One fan across thirty-two independently owned clubs", href: "/federated" },
+    ],
+    description: "Three decisions a rights holder's commercial director and head of data face on the fan data estate, and the offer that answers each: readiness diagnostic, partner measurement design and stack selection.",
+  },
+  {
+    id: "sponsors-and-brands",
+    nav: "Sponsors and brands",
+    title: "For sponsors and brands",
+    headline: "Know what the rights fee bought before the renewal meeting.",
+    lead:
+      "A sponsor's measurement lead and brand director hold a rights fee, a reach figure from the rights holder and a finance director who wants a return. Two decisions sit in front of them.",
+    decisions: [
+      { q: "Which measure do we accept as the result of this sponsorship?", offer: "partner-measurement", a: "The measurement lead and the rights holder agree four metrics in writing before the activation runs, and every figure in the report says how it was produced." },
+      { q: "Which market or property do we enter next?", offer: "market-entry", a: "The strategy lead receives a comparison of the shortlisted markets and a recommendation with the case against it, written for the person who signs the deal." },
+    ],
+    offers: ["partner-measurement", "market-entry"],
+    proof: [
+      { label: "One campaign read three ways against a known lift, on synthetic data", href: "https://rankings.citizenofnowhere.org/studio/measurement/three-measures", external: true },
+    ],
+    description: "Two decisions a sponsor or brand faces, and the offer that answers each: Partner Measurement Design for the sponsorship result, and the Market Entry Brief for the next market.",
   },
 ];

@@ -2,7 +2,8 @@
 import Layout from "../layouts/Layout.astro";
 import PracticeNav from "../components/PracticeNav.astro";
 import PracticeFooter from "../components/PracticeFooter.astro";
-import { approach, stageOffers, tiers, stack, heard, pillars, rightsHolder, router, fit } from "../data/practice";
+import { approach, stageOffers, tiers, stack, measurementStack, heard, pillars, rightsHolder, router, fit } from "../data/practice";
+import { offerHref } from "../data/offers";
 
 // The method page: how an engagement runs, the stack decision, what the
 // first conversation sounds like, and the operating model I build against.
@@ -110,7 +111,7 @@ const vendorNeeds = [
                     <div>
                       <p class="text-[10px] tracking-[0.16em] uppercase text-[color:var(--color-muted)] mb-1" style="font-family: var(--font-display)">You get</p>
                       <p class="text-xs md:text-sm text-[color:var(--color-paper)]/70 leading-relaxed mb-3" style="font-family: var(--font-serif)">{t!.output}</p>
-                      <a href={`/practice#offer-${t!.slug}`} class={small} style="font-family: var(--font-display)">The full offer <span aria-hidden="true">-&gt;</span></a>
+                      <a href={offerHref(t!.slug)} class={small} style="font-family: var(--font-display)">The full offer <span aria-hidden="true">-&gt;</span></a>
                     </div>
                   </div>
                 </details>
@@ -146,6 +147,34 @@ const vendorNeeds = [
             <p class="text-sm md:text-base text-[color:var(--color-paper)]/60 leading-relaxed" style="font-family: var(--font-serif)">{st.breaks}</p>
           </div>
         ))}
+      </div>
+      <div id="stack-measurement" class="mt-px bg-[color:var(--color-ink)] border border-[color:var(--color-line)] p-7 md:p-8 scroll-mt-24">
+        <h3 class="text-lg md:text-xl font-medium mb-3" style="font-family: var(--font-serif)">Measurement</h3>
+        <p class="text-sm md:text-base text-[color:var(--color-paper)]/75 mb-6 max-w-2xl leading-relaxed" style="font-family: var(--font-serif)">Measurement enters the stack decision as a sequence of six steps that the budget holders run in order. The tool types below each serve one step, and the same sequence applies to whichever tools a property already owns.</p>
+        <ol class="grid md:grid-cols-3 gap-px bg-[color:var(--color-line)] border border-[color:var(--color-line)] mb-6">
+          {measurementStack.steps.map((m) => (
+            <li class="bg-[color:var(--color-ink)] p-5">
+              <p class="text-[11px] tracking-[0.16em] uppercase text-[color:var(--color-accent)] mb-2" style="font-family: var(--font-display)">{m.num} &middot; {m.name}</p>
+              <p class="text-sm text-[color:var(--color-paper)]/75 leading-relaxed mb-3" style="font-family: var(--font-serif)">{m.d}</p>
+              <p class="text-[10px] tracking-[0.14em] uppercase text-[color:var(--color-muted)]" style="font-family: var(--font-display)">{m.tool}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="grid md:grid-cols-2 gap-6 md:gap-8 mb-6">
+          <div>
+            <p class="text-[11px] tracking-[0.16em] uppercase text-[color:var(--color-accent)] mb-2" style="font-family: var(--font-display)">Good at</p>
+            <p class="text-sm md:text-base text-[color:var(--color-paper)]/75 leading-relaxed" style="font-family: var(--font-serif)">{measurementStack.good}</p>
+          </div>
+          <div>
+            <p class="text-[11px] tracking-[0.16em] uppercase text-[color:var(--color-muted)] mb-2" style="font-family: var(--font-display)">Where it breaks</p>
+            <p class="text-sm md:text-base text-[color:var(--color-paper)]/60 leading-relaxed" style="font-family: var(--font-serif)">{measurementStack.breaks}</p>
+          </div>
+        </div>
+        <p class="text-base md:text-lg text-[color:var(--color-paper)]/80 max-w-2xl leading-relaxed" style="font-family: var(--font-serif)">{measurementStack.worked}</p>
+        <div class="mt-5 flex flex-wrap gap-x-8 gap-y-2" style="font-family: var(--font-display)">
+          <a href={measurementStack.exampleHref} target="_blank" rel="noopener" class={small}>Worked example, on synthetic data: {measurementStack.exampleLabel} <span aria-hidden="true">-&gt;</span></a>
+          <a href="/offers/partner-measurement" class={small}>Partner Measurement Design <span aria-hidden="true">-&gt;</span></a>
+        </div>
       </div>
       <div class="mt-8 space-y-4 max-w-2xl text-base md:text-lg text-[color:var(--color-paper)]/80 leading-relaxed" style="font-family: var(--font-serif)">
         <p>I have been on the buying side of all four. I wrote the requirements, ran the RFP, negotiated the contract, and then owned the implementation. I do not resell anyone&rsquo;s platform and I take no referral fees. Any product advisory I do for a vendor is disclosed in writing, and I never advise a property on a choice where that vendor is in the running.</p>

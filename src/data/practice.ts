@@ -129,6 +129,28 @@ export const tiers = [
     situations: ["Campaign or audience requests that take a week and should take a day.","A team that bought AI tools and still works the old way."],
     proof: { label: "The Studio toolkit", href: "https://rankings.citizenofnowhere.org/studio" },
   },
+  {
+    slug: "partner-measurement",
+    name: "Partner Measurement Design",
+    trigger: "A sponsor renewal where the rights holder and the sponsor bring different numbers.",
+    output: "Four agreed metrics, the method and data rules, and the report template the sponsor receives.",
+    inputs: "One sponsor willing to pilot, the commercial director's time, and your legal team for the data terms.",
+    format: "Starts with paid workflow discovery",
+    items: "Before a pilot runs, I map who uses which data for which decision on both sides, then agree the metrics, the method and the rules for what may leave each party's systems. The adoption work is part of the offer: the commercial director replaces the reach figure with the agreed report at renewal.",
+    situations: ["A commercial director with a renewal in two quarters and only a reach figure to show.","A sponsor's measurement lead asked to justify the rights fee to a finance director."],
+    proof: { label: "Three measures, one known lift", href: "https://rankings.citizenofnowhere.org/studio/measurement/three-measures" },
+  },
+  {
+    slug: "market-entry",
+    name: "Market Entry Brief",
+    trigger: "A board date for a decision on which sports market to enter.",
+    output: "A comparison of the shortlisted markets, a property and partner shortlist, and a decision memo.",
+    inputs: "A named decision-maker, the markets already ruled out, and access to the commercial lead who will own entry.",
+    format: "Starts with paid workflow discovery",
+    items: "For a brand, a vendor or an investor choosing where to enter sport. I map who makes the decision and which data each person uses, then compare the shortlisted markets on metro and audience data and write the memo, with the case against my own recommendation stated in line.",
+    situations: ["A vendor with three candidate markets and no basis for choosing between them.","An investor comparing markets before committing capital."],
+    proof: { label: "The Global Metro Power Rankings", href: "https://rankings.citizenofnowhere.org" },
+  },
 ];
 
 export const metrics = [
@@ -213,6 +235,26 @@ export const stack = [
   },
 ];
 
+// The Measurement category of The Stack Decision, shown on /approach#stack-measurement.
+// Six steps in the order a measurement lead runs them. Tool types are generic
+// and sit at the step each serves. No vendor names.
+export const measurementStack = {
+  good: "A budget decision tied to evidence that a finance director can inspect.",
+  breaks: "A modelled return with no test behind it gets read as proven by whoever opens the dashboard.",
+  steps: [
+    { num: "01", name: "Model fit", d: "The analyst fits the model on the spend and outcome history and reports how well it fits and where it does not.", tool: "Mix models" },
+    { num: "02", name: "Contribution", d: "The analyst reads off what each channel contributed and what return that implies.", tool: "Mix models" },
+    { num: "03", name: "Challenge", d: "The measurement lead takes the channel with the highest modelled return and asks what else could explain it, then runs a test where the answer matters to the budget.", tool: "Incrementality tests" },
+    { num: "04", name: "Calibration", d: "The analyst feeds the test result back into the model, so the model and the experiment agree or the gap is stated.", tool: "Incrementality tests" },
+    { num: "05", name: "Evidence", d: "The measurement lead grades each channel as tested or modelled only. A two-party test that has to join one side's data to the other's runs here.", tool: "Clean rooms" },
+    { num: "06", name: "Decision", d: "The finance director and the commercial director set each channel's budget against its evidence grade.", tool: "The budget meeting" },
+  ],
+  worked:
+    "A channel can show a high modelled return and still have its budget increase capped when the causal evidence behind that return is weak. The commercial director approves the increase only up to what the tests support, and the cap lifts when a test confirms the model.",
+  exampleHref: "https://rankings.citizenofnowhere.org/studio/measurement/three-measures",
+  exampleLabel: "Three measures, one known lift",
+};
+
 export const approach = [
   { num: "01", name: "Assess", body: "Find out what the fan data estate is worth and what is in the way: records per real person, marketable consent, the systems with no data contract, and the sponsor questions nobody can answer yet. Ends in a scored roadmap and a number the board can hold the programme to." },
   { num: "02", name: "Build", body: "Stand up the pieces the roadmap needs, in the order each pays for the next: the identity spine, consent by purpose, the rights rules between parties, the release checks, and the match that proves a sponsor outcome without moving fan records." },
@@ -222,8 +264,8 @@ export const approach = [
 // Which offers sit under which stage on /approach. The offers themselves live
 // in `tiers`; this only decides where each one is shown.
 export const stageOffers: Record<string, string[]> = {
-  Assess: ["diagnostic", "diligence"],
-  Build: ["stack", "cleanroom", "aibuilder"],
+  Assess: ["diagnostic", "diligence", "market-entry"],
+  Build: ["stack", "cleanroom", "partner-measurement", "aibuilder"],
   Run: ["fractional", "sprint"],
 };
 
@@ -238,6 +280,8 @@ export const router = [
   { problem: "We have an AI product and no European reference customer.", label: "Sport-to-Enterprise Sprint", href: "/practice?engagement=sprint#offer-sprint" },
   { problem: "Campaign and audience requests take a week.", label: "AI Builder Sprint", href: "/practice?engagement=aibuilder#offer-aibuilder" },
   { problem: "We bought AI tools and nothing about the work changed.", label: "AI Builder Sprint", href: "/practice?engagement=aibuilder#offer-aibuilder" },
+  { problem: "Our sponsor and we cannot agree which number is the result.", label: "Partner Measurement Design", href: "/offers/partner-measurement" },
+  { problem: "We have a long list of markets and no basis for choosing one.", label: "Market Entry Brief", href: "/offers/market-entry" },
 ];
 
 // Who this is for, and who it is not for. Shown on /approach.

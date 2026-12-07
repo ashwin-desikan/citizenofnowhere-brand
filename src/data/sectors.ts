@@ -30,6 +30,7 @@ export const sectors: Sector[] = [
     ],
     start: [
       { label: "Multi-Club & League Data Model", href: "/clubs/services" },
+      { label: "Partner Measurement Design", href: "/offers/partner-measurement" },
       { label: "Clean Room & Partner Measurement", href: "/practice?engagement=cleanroom#offer-cleanroom" },
       { label: "Fractional Head of Data & Identity", href: "/practice?engagement=fractional#offer-fractional" },
     ],
@@ -67,6 +68,7 @@ export const sectors: Sector[] = [
     ],
     start: [
       { label: "Investor Technical Diligence", href: "/practice?engagement=diligence#offer-diligence" },
+      { label: "Market Entry Brief", href: "/offers/market-entry" },
       { label: "Fractional Head of Data & Identity", href: "/practice?engagement=fractional#offer-fractional" },
     ],
     proof: { label: "The new owner playbook", href: "/clubs/for/owner" },
@@ -120,6 +122,8 @@ export const sectors: Sector[] = [
       "The rights-holder side of the same trade, so the measurement design works for both parties.",
     ],
     start: [
+      { label: "Partner Measurement Design", href: "/offers/partner-measurement" },
+      { label: "Market Entry Brief", href: "/offers/market-entry" },
       { label: "Clean Room & Partner Measurement", href: "/practice?engagement=cleanroom#offer-cleanroom" },
     ],
     proof: { label: "Lift measurement in the Studio", href: "https://rankings.citizenofnowhere.org/studio/measurement" },
@@ -138,6 +142,7 @@ export const sectors: Sector[] = [
     ],
     start: [
       { label: "Sport-to-Enterprise Sprint", href: "/practice?engagement=sprint#offer-sprint" },
+      { label: "Market Entry Brief", href: "/offers/market-entry" },
     ],
     proof: { label: "For AI and data companies", href: "/approach#vendors" },
   },

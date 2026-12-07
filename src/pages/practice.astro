@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import PracticeNav from "../components/PracticeNav.astro";
 import PracticeFooter from "../components/PracticeFooter.astro";
 import { proof, tiers, metrics, approach, whyme } from "../data/practice";
+import { offerPageSlugs } from "../data/offers";
 
 // The landing page. One screen per section, six sections. Depth lives on
 // /approach, /about, /clubs and /federated.
@@ -27,6 +28,18 @@ const situations = [
     line: "Four systems, four fan records, and a sponsor with purchase data asking for a match you cannot run.",
     href: "/for/us-properties",
     label: "For US properties",
+  },
+  {
+    who: "Rights holders",
+    line: "A commercial director with a renewal coming, a head of data with a contract to decide, and a board that wants to know what the fan data is worth.",
+    href: "/for/rights-holders",
+    label: "For rights holders",
+  },
+  {
+    who: "Sponsors and brands",
+    line: "A rights fee to justify to a finance director, and a rights holder whose reach figure does not answer the question.",
+    href: "/for/sponsors-and-brands",
+    label: "For sponsors and brands",
   },
   {
     who: "Investors, owners and vendors",
@@ -220,7 +233,10 @@ const small = "inline-flex items-center gap-2 text-xs md:text-sm text-[color:var
                   <div class="bg-[color:var(--color-ink)] p-4"><dt class="text-[10px] tracking-[0.16em] uppercase text-[color:var(--color-muted)] mb-1" style="font-family: var(--font-display)">You get</dt><dd class="text-xs md:text-sm text-[color:var(--color-paper)]/75 leading-relaxed" style="font-family: var(--font-serif)">{t.output}</dd></div>
                   <div class="bg-[color:var(--color-ink)] p-4"><dt class="text-[10px] tracking-[0.16em] uppercase text-[color:var(--color-muted)] mb-1" style="font-family: var(--font-display)">I need from you</dt><dd class="text-xs md:text-sm text-[color:var(--color-paper)]/75 leading-relaxed" style="font-family: var(--font-serif)">{t.inputs}</dd></div>
                 </dl>
-                <a href={`/practice?engagement=${t.slug}#contact`} class={`${small} mt-5`} style="font-family: var(--font-display)">Start a conversation about this <span aria-hidden="true">-&gt;</span></a>
+                <div class="mt-5 flex flex-wrap gap-x-8 gap-y-2" style="font-family: var(--font-display)">
+                  {offerPageSlugs.includes(t.slug) && <a href={`/offers/${t.slug}`} class={small}>The full offer <span aria-hidden="true">-&gt;</span></a>}
+                  <a href={`/practice?engagement=${t.slug}#contact`} class={small}>Start a conversation about this <span aria-hidden="true">-&gt;</span></a>
+                </div>
               </div>
               <div>
                 <p class="text-[11px] tracking-[0.16em] uppercase text-[color:var(--color-muted)] mb-2" style="font-family: var(--font-display)">You buy this when</p>

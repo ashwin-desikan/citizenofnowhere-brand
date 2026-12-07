@@ -4,9 +4,11 @@ import PracticeNav from "../../components/PracticeNav.astro";
 import PracticeFooter from "../../components/PracticeFooter.astro";
 import { segments } from "../../data/segments";
 import { tiers } from "../../data/practice";
+import { offerHref } from "../../data/offers";
 
-// One shared layout for the four buyer segments. The content lives in
-// data/segments.ts; this file only decides the order it is read in.
+// One shared layout for the buyer segments. The content lives in
+// data/segments.ts; this file only decides the order it is read in. A segment
+// with no `symptoms` is a short page: headline, decisions, proof, contact.
 
 export function getStaticPaths() {
   return segments.map((s) => ({ params: { segment: s.id }, props: { s } }));
@@ -15,6 +17,8 @@ export function getStaticPaths() {
 const { s } = Astro.props;
 const calendly = "https://calendly.com/adesikan/15min";
 const offers = s.offers.map((slug) => tiers.find((t) => t.slug === slug)).filter((t): t is typeof tiers[number] => t !== undefined);
+const decisions = (s.decisions ?? []).map((d) => ({ ...d, tier: tiers.find((t) => t.slug === d.offer) }));
+const isShort = !s.symptoms;
 
 const eyebrow = "text-[11px] md:text-xs tracking-[0.22em] uppercase text-[color:var(--color-accent)]";
 const sectionLabel = "text-xs md:text-sm tracking-[0.22em] uppercase text-[color:var(--color-muted)]";
@@ -37,10 +41,32 @@ const small = "inline-flex items-center gap-2 text-xs md:text-sm text-[color:var
       <p class="text-lg md:text-xl leading-relaxed text-[color:var(--color-paper)]/80 max-w-2xl" style="font-family: var(--font-serif)">{s.lead}</p>
       <div class="mt-9 flex flex-wrap gap-x-8 gap-y-3" style="font-family: var(--font-display)">
         <a href={calendly} target="_blank" rel="noopener" class={cta}>Book a 15-minute call <span aria-hidden="true">-&gt;</span></a>
-        <a href="#season" class="inline-flex items-center gap-2 text-sm md:text-base text-[color:var(--color-muted)] hover:text-[color:var(--color-paper)] transition-colors">What season one looks like <span aria-hidden="true">-&gt;</span></a>
+        {s.seasonOne && <a href="#season" class="inline-flex items-center gap-2 text-sm md:text-base text-[color:var(--color-muted)] hover:text-[color:var(--color-paper)] transition-colors">What season one looks like <span aria-hidden="true">-&gt;</span></a>}
+        {!s.seasonOne && <a href="#decisions" class="inline-flex items-center gap-2 text-sm md:text-base text-[color:var(--color-muted)] hover:text-[color:var(--color-paper)] transition-colors">The decisions <span aria-hidden="true">-&gt;</span></a>}
       </div>
     </section>
 
+    {decisions.length > 0 && (
+      <section id="decisions" class="mb-20 md:mb-28 scroll-mt-24">
+        <div class="flex items-baseline justify-between mb-8 pb-4 border-b border-[color:var(--color-line)]">
+          <h2 class={sectionLabel} style="font-family: var(--font-display)">The decisions, and the offer for each</h2>
+          <a href="/pricing" class="text-xs md:text-sm text-[color:var(--color-muted)] hover:text-[color:var(--color-paper)] transition-colors" style="font-family: var(--font-display)">How it is priced <span aria-hidden="true">-&gt;</span></a>
+        </div>
+        <ul class="divide-y divide-[color:var(--color-line)] border-y border-[color:var(--color-line)]">
+          {decisions.map((d) => (
+            <li class="py-6 grid md:grid-cols-[1fr_240px] gap-3 md:gap-8">
+              <div>
+                <p class="text-lg md:text-xl font-medium mb-2" style="font-family: var(--font-serif)">{d.q}</p>
+                <p class="text-sm md:text-base text-[color:var(--color-paper)]/75 leading-relaxed" style="font-family: var(--font-serif)">{d.a}</p>
+              </div>
+              <a href={offerHref(d.offer)} class={`${small} md:justify-end self-start`} style="font-family: var(--font-display)">{d.tier ? d.tier.name : d.offer} <span aria-hidden="true">-&gt;</span></a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {s.symptoms && (
     <section class="mb-20 md:mb-28">
       <div class="flex items-baseline justify-between mb-8 pb-4 border-b border-[color:var(--color-line)]">
         <h2 class={sectionLabel} style="font-family: var(--font-display)">If this sounds familiar</h2>
@@ -51,7 +77,9 @@ const small = "inline-flex items-center gap-2 text-xs md:text-sm text-[color:var
         ))}
       </ul>
     </section>
+    )}
 
+    {s.seasonOne && (
     <section id="season" class="mb-20 md:mb-28 scroll-mt-24">
       <div class="flex items-baseline justify-between mb-8 pb-4 border-b border-[color:var(--color-line)]">
         <h2 class={sectionLabel} style="font-family: var(--font-display)">Season one</h2>
@@ -70,7 +98,9 @@ const small = "inline-flex items-center gap-2 text-xs md:text-sm text-[color:var
         <p class="text-base md:text-lg text-[color:var(--color-paper)]/80 leading-relaxed" style="font-family: var(--font-serif)">{s.firstMove}</p>
       </div>
     </section>
+    )}
 
+    {!isShort && (
     <section class="mb-20 md:mb-28">
       <div class="flex items-baseline justify-between mb-8 pb-4 border-b border-[color:var(--color-line)]">
         <h2 class={sectionLabel} style="font-family: var(--font-display)">Offers that fit</h2>
@@ -80,7 +110,7 @@ const small = "inline-flex items-center gap-2 text-xs md:text-sm text-[color:var
         {offers.map((t) => (
           <li class="py-5 grid md:grid-cols-[1fr_220px] gap-2 md:gap-8">
             <div>
-              <a href={`/practice#offer-${t.slug}`} class="text-lg md:text-xl font-medium hover:text-[color:var(--color-accent)] transition-colors" style="font-family: var(--font-serif)">{t.name}</a>
+              <a href={offerHref(t.slug)} class="text-lg md:text-xl font-medium hover:text-[color:var(--color-accent)] transition-colors" style="font-family: var(--font-serif)">{t.name}</a>
               <p class="mt-1 text-sm text-[color:var(--color-paper)]/70 leading-relaxed" style="font-family: var(--font-serif)">{t.trigger}</p>
             </div>
             <span class="text-[10px] tracking-[0.14em] uppercase text-[color:var(--color-muted)] md:text-right" style="font-family: var(--font-display)">{t.format}</span>
@@ -88,8 +118,9 @@ const small = "inline-flex items-center gap-2 text-xs md:text-sm text-[color:var
         ))}
       </ul>
     </section>
+    )}
 
-    <section class="mb-20 md:mb-28 grid md:grid-cols-2 gap-12 md:gap-16">
+    <section class={isShort ? "mb-20 md:mb-28" : "mb-20 md:mb-28 grid md:grid-cols-2 gap-12 md:gap-16"}>
       <div>
         <div class="flex items-baseline justify-between mb-8 pb-4 border-b border-[color:var(--color-line)]">
           <h2 class={sectionLabel} style="font-family: var(--font-display)">Built, not described</h2>
@@ -101,6 +132,7 @@ const small = "inline-flex items-center gap-2 text-xs md:text-sm text-[color:var
         </ul>
         <p class="mt-5 text-xs text-[color:var(--color-muted)]" style="font-family: var(--font-serif)">The Studio runs on a real backend with a synthetic club, labelled as such. Named properties appear here when they agree to be named.</p>
       </div>
+      {s.objection && (
       <div>
         <div class="flex items-baseline justify-between mb-8 pb-4 border-b border-[color:var(--color-line)]">
           <h2 class={sectionLabel} style="font-family: var(--font-display)">The usual objection</h2>
@@ -108,6 +140,7 @@ const small = "inline-flex items-center gap-2 text-xs md:text-sm text-[color:var
         <p class="text-lg md:text-xl font-medium mb-3" style="font-family: var(--font-serif)">&ldquo;{s.objection.q}&rdquo;</p>
         <p class="text-sm md:text-base text-[color:var(--color-paper)]/75 leading-relaxed" style="font-family: var(--font-serif)">{s.objection.a}</p>
       </div>
+      )}
     </section>
 
     <section class="mb-20 md:mb-28 border border-[color:var(--color-line)] p-8 md:p-12">
